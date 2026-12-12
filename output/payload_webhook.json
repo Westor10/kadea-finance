@@ -1,0 +1,97 @@
+{
+  "run_id": "20261212-131918-ecad",
+  "genere_le": "2026-12-12T13:19:21",
+  "date_des_taux": "2026-12-12",
+  "statut": "RAS",
+  "taux_reference_cdf": 2300.3,
+  "ecart_agences_pct": -0.15,
+  "prevision_cdf_j7": {
+    "date_base": "2026-12-12",
+    "date_cible": "2026-12-19",
+    "taux_actuel": 2300.3,
+    "taux_prevu": 2303.48,
+    "intervalle_95": [
+      2252.19,
+      2354.78
+    ],
+    "bat_la_reference": false
+  },
+  "bulletin": [
+    {
+      "devise": "CDF",
+      "taux_usd": 2300.2971,
+      "variation_1j_pct": -0.029,
+      "variation_30j_pct": -0.26,
+      "regime_du_mois": "stable",
+      "alerte": false,
+      "source": "open.er-api.com"
+    },
+    {
+      "devise": "GHS",
+      "taux_usd": 12.038,
+      "variation_1j_pct": -0.519,
+      "variation_30j_pct": 0.37,
+      "regime_du_mois": "sous tension",
+      "alerte": false,
+      "source": "open.er-api.com"
+    },
+    {
+      "devise": "KES",
+      "taux_usd": 130.1572,
+      "variation_1j_pct": -0.071,
+      "variation_30j_pct": 1.12,
+      "regime_du_mois": "stable",
+      "alerte": false,
+      "source": "open.er-api.com"
+    },
+    {
+      "devise": "NGN",
+      "taux_usd": 1384.4373,
+      "variation_1j_pct": 0.251,
+      "variation_30j_pct": 4.11,
+      "regime_du_mois": "volatil",
+      "alerte": false,
+      "source": "open.er-api.com"
+    },
+    {
+      "devise": "RWF",
+      "taux_usd": 1484.3535,
+      "variation_1j_pct": -0.085,
+      "variation_30j_pct": 0.14,
+      "regime_du_mois": "stable",
+      "alerte": false,
+      "source": "open.er-api.com"
+    },
+    {
+      "devise": "XAF",
+      "taux_usd": 607.5219,
+      "variation_1j_pct": 0.414,
+      "variation_30j_pct": 4.84,
+      "regime_du_mois": "sous tension",
+      "alerte": false,
+      "source": "open.er-api.com"
+    },
+    {
+      "devise": "XOF",
+      "taux_usd": 607.5219,
+      "variation_1j_pct": 0.414,
+      "variation_30j_pct": 4.84,
+      "regime_du_mois": "sous tension",
+      "alerte": false,
+      "source": "open.er-api.com"
+    },
+    {
+      "devise": "ZAR",
+      "taux_usd": 17.4616,
+      "variation_1j_pct": -0.549,
+      "variation_30j_pct": -0.01,
+      "regime_du_mois": "volatil",
+      "alerte": false,
+      "source": "open.er-api.com"
+    }
+  ],
+  "alertes": [],
+  "sources": [
+    "open.er-api.com"
+  ]
+}

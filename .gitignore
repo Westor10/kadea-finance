@@ -1,0 +1,9 @@
+__pycache__/
+.pytest_cache/
+.ipynb_checkpoints/
+data/pipeline.log
+.env
+
+# Journaux locaux
+data/scheduler.log
+n8n/reparer_docker.ps1

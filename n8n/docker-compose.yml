@@ -1,0 +1,21 @@
+# Alternative si le conteneur « n8n » existant n'est plus là.
+# Démarrer : docker compose up -d   ->  http://localhost:5678
+# Le workflow appelle l'API Python de l'hôte (python api_pipeline.py) via host.docker.internal.
+services:
+  n8n:
+    image: n8nio/n8n:latest
+    container_name: kadea-n8n
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:5678:5678"
+    environment:
+      - GENERIC_TIMEZONE=Africa/Lubumbashi   # heure de Goma/Lubumbashi (UTC+2)
+      - TZ=Africa/Lubumbashi
+      - N8N_DIAGNOSTICS_ENABLED=false
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    volumes:
+      - n8n_data:/home/node/.n8n
+      - ./:/home/node/kadea:ro               # le workflow est visible dans le conteneur
+volumes:
+  n8n_data:

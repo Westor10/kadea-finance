@@ -1,0 +1,304 @@
+{
+  "id": "kadeaBulletin6h0",
+  "name": "Kadea Finance – Bulletin devises 6h",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "cronExpression",
+              "expression": "45 5 * * *"
+            }
+          ]
+        }
+      },
+      "id": "a1f0c001-0001-4000-8000-000000000001",
+      "name": "Chaque jour 05:45 (heure de Goma)",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {},
+      "id": "a1f0c001-0001-4000-8000-000000000002",
+      "name": "Lancement manuel (démo)",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        220
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://host.docker.internal:8000/executer",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "X-Kadea-Jeton",
+              "value": "kadea-demo-2026"
+            }
+          ]
+        },
+        "options": {
+          "timeout": 180000
+        }
+      },
+      "id": "a1f0c001-0001-4000-8000-000000000003",
+      "name": "Exécuter le pipeline Python",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        260,
+        100
+      ],
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Transforme le payload JSON du pipeline en message lisible au téléphone.\nconst p = $input.first().json;\nconst ligne = (b) => {\n  const v1 = b.variation_1j_pct === null ? 'n/d' : (b.variation_1j_pct > 0 ? '+' : '') + b.variation_1j_pct.toFixed(2) + ' %';\n  return `${b.alerte ? '🔴' : '•'} ${b.devise} : ${b.taux_usd.toLocaleString('fr-FR')} (${v1} / 30 j : ${b.variation_30j_pct} %)`;\n};\nconst prev = p.prevision_cdf_j7 || {};\nconst lignes = [\n  `📊 Kadea Finance – Bulletin du ${p.date_des_taux}`,\n  `Statut : ${p.statut}`,\n  '',\n  `USD/CDF de référence : ${p.taux_reference_cdf}`,\n  `Écart Goma / Kinshasa : ${p.ecart_agences_pct} %`,\n  `Prévision J+7 : ${prev.taux_prevu} (intervalle 95 % : ${(prev.intervalle_95 || []).join(' – ')})`,\n  '',\n  ...p.bulletin.map(ligne),\n];\nif (p.alertes.length) {\n  lignes.push('', '⚠️ ALERTES :', ...p.alertes.map(a => '– ' + a.message));\n}\nlignes.push('', `Sources : ${p.sources.join(', ')} · run ${p.run_id}`);\nreturn [{ json: { statut: p.statut, date: p.date_des_taux, nb_alertes: p.alertes.length, message: lignes.join('\\n') } }];"
+      },
+      "id": "a1f0c001-0001-4000-8000-000000000004",
+      "name": "Rédiger le bulletin",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        520,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "c0nd-0001",
+              "leftValue": "={{ $json.statut }}",
+              "rightValue": "ALERTE",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "a1f0c001-0001-4000-8000-000000000005",
+      "name": "Alerte ?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        760,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "sendTo": "direction@kadea-finance.example",
+        "subject": "=🚨 ALERTE devises Kadea – {{ $json.date }}",
+        "emailType": "text",
+        "message": "={{ $json.message }}",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "id": "a1f0c001-0001-4000-8000-000000000006",
+      "name": "Gmail – Direction (alerte)",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        1020,
+        -100
+      ],
+      "webhookId": "a1f0c001-aaaa-4000-8000-000000000006",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "5EgKQZVv8A9G6hgI",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sendTo": "direction@kadea-finance.example",
+        "subject": "=Bulletin devises Kadea – {{ $json.date }}",
+        "emailType": "text",
+        "message": "={{ $json.message }}",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "id": "a1f0c001-0001-4000-8000-000000000007",
+      "name": "Gmail – Bulletin du jour",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        1020,
+        100
+      ],
+      "webhookId": "a1f0c001-aaaa-4000-8000-000000000007",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "5EgKQZVv8A9G6hgI",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "// Le pipeline a échoué (contrat violé, API Python arrêtée...) : on prévient l'équipe data.\nconst e = $input.first().json;\nconst detail = e.error?.message || e.erreur || JSON.stringify(e).slice(0, 300);\nreturn [{ json: { message: `❌ Kadea Finance – ÉCHEC du pipeline (${new Date().toISOString()})\\n${detail}\\nAucun bulletin n'a été envoyé aux agences. Voir data/journal_execution.csv et data/pipeline.log.` } }];"
+      },
+      "id": "a1f0c001-0001-4000-8000-000000000008",
+      "name": "Rédiger l'alerte d'échec",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        520,
+        260
+      ]
+    },
+    {
+      "parameters": {
+        "sendTo": "direction@kadea-finance.example",
+        "subject": "=❌ ÉCHEC pipeline Kadea Finance – {{ $now.toFormat('yyyy-MM-dd HH:mm') }}",
+        "emailType": "text",
+        "message": "={{ $json.message }}",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "id": "a1f0c001-0001-4000-8000-000000000009",
+      "name": "Gmail – Équipe data (échec)",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        760,
+        260
+      ],
+      "webhookId": "a1f0c001-aaaa-4000-8000-000000000009",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "5EgKQZVv8A9G6hgI",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "content": "## Kadea Finance – flux hybride\n**n8n** décide *quand* et *à qui*.\n**Python** (`api_pipeline.py`, port 8000, joint depuis Docker via host.docker.internal) fait extraction → contrat → transformation → chargement → modèle → tableau de bord.\n\n1. Lancer `python api_pipeline.py` et `docker compose up -d` (dossier n8n)\n2. Les 3 envois utilisent l'identifiant « Gmail account » déjà configuré dans n8n\n3. Activer le workflow",
+        "height": 260,
+        "width": 420
+      },
+      "id": "a1f0c001-0001-4000-8000-000000000010",
+      "name": "Note",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -40,
+        -340
+      ]
+    }
+  ],
+  "connections": {
+    "Chaque jour 05:45 (heure de Goma)": {
+      "main": [
+        [
+          {
+            "node": "Exécuter le pipeline Python",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Lancement manuel (démo)": {
+      "main": [
+        [
+          {
+            "node": "Exécuter le pipeline Python",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Exécuter le pipeline Python": {
+      "main": [
+        [
+          {
+            "node": "Rédiger le bulletin",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Rédiger l'alerte d'échec",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Rédiger le bulletin": {
+      "main": [
+        [
+          {
+            "node": "Alerte ?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Alerte ?": {
+      "main": [
+        [
+          {
+            "node": "Gmail – Direction (alerte)",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Gmail – Bulletin du jour",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Rédiger l'alerte d'échec": {
+      "main": [
+        [
+          {
+            "node": "Gmail – Équipe data (échec)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "Africa/Lubumbashi"
+  },
+  "pinData": {},
+  "active": false
+}

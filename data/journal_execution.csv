@@ -1,0 +1,13 @@
+run_id,debut,fin,duree_s,statut,mode,sources,nb_lignes,nb_nouvelles,nb_alertes,notification,erreur
+20261212-112905-e022,2026-12-12T11:29:05,2026-12-12T11:29:22,17.0,succes,en_ligne,open.er-api.com,2928,0,0,simulation,
+20261212-112922-9ddf,2026-12-12T11:29:22,2026-12-12T11:29:38,16.1,succes,en_ligne,open.er-api.com,2928,0,0,simulation,
+20261212-114314-675c,2026-12-12T11:43:14,2026-12-12T11:43:15,1.6,succes,hors_ligne,open.er-api.com,2928,0,0,simulation,
+20261212-123520-7ede,2026-12-12T12:35:20,2026-12-12T12:35:27,6.3,succes,en_ligne,open.er-api.com,2928,0,0,simulation,
+20261212-123724-70ac,2026-12-12T12:37:24,2026-12-12T12:37:27,2.8,succes,en_ligne,open.er-api.com,2928,0,0,simulation,
+20261212-125653-9d8d,2026-12-12T12:56:53,2026-12-12T12:56:56,3.0,succes,en_ligne,open.er-api.com,2928,0,0,simulation,
+20261212-130113-564f,2026-12-12T13:01:13,2026-12-12T13:01:16,2.5,succes,en_ligne,open.er-api.com,2928,0,0,simulation,
+20261212-130357-ff5e,2026-12-12T13:03:57,2026-12-12T13:03:59,2.6,succes,en_ligne,open.er-api.com,2928,0,0,simulation,
+20261212-130613-0d80,2026-12-12T13:06:13,2026-12-12T13:06:17,3.3,succes,en_ligne,open.er-api.com,2928,0,0,simulation,
+20261212-131714-e43e,2026-12-12T13:17:14,2026-12-12T13:17:17,2.7,succes,en_ligne,open.er-api.com,2928,0,0,simulation,
+20261212-131916-f4f2,2026-12-12T13:19:16,2026-12-12T13:19:18,2.8,succes,en_ligne,open.er-api.com,2928,0,0,simulation,
+20261212-131918-ecad,2026-12-12T13:19:18,2026-12-12T13:19:21,2.5,succes,en_ligne,open.er-api.com,2928,0,0,simulation,
